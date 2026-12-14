@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/data/site";
 
 const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -14,10 +15,10 @@ const bodyFont = DM_Sans({
   display: "swap",
 });
 
-// Placeholder metadata. Real SEO metadata is built in Step 9.
+// Basic metadata from the site config. Full SEO metadata is built in Step 9.
 export const metadata: Metadata = {
-  title: "Ajani Creatives",
-  description: "Ajani Creatives is a creative agency based in Nairobi, Kenya.",
+  title: siteConfig.name,
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
