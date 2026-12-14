@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 // Temporary page to visually verify the design tokens. Replaced in Step 6.
 export default function HomePage() {
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <h1 className={styles.title}>Ajani Creatives</h1>
       <p className={styles.lead}>Site coming soon.</p>
 
@@ -16,6 +16,6 @@ export default function HomePage() {
         <li className={`${styles.swatch} ${styles.orangeTint}`}>Orange tint</li>
         <li className={`${styles.swatch} ${styles.tealTint}`}>Teal tint</li>
       </ul>
-    </main>
+    </div>
   );
 }

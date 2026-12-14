@@ -1,4 +1,4 @@
-/** A labelled link, used for navigation and resolved social profiles. */
+/** A labelled link, used for navigation and the footer credit. */
 export type LinkItem = {
   label: string;
   href: string;
@@ -23,7 +23,20 @@ export type ContactInfo = {
   phone: PhoneNumber;
 };
 
+/**
+ * Supported social platforms. Each id needs an icon in
+ * components/icons/SocialIcons.tsx; TypeScript enforces this.
+ */
+export type SocialPlatformId =
+  | "facebook"
+  | "instagram"
+  | "linkedin"
+  | "tiktok"
+  | "youtube"
+  | "x";
+
 export type SocialPlatform = {
+  id: SocialPlatformId;
   label: string;
   /** Profile URL containing a {handle} placeholder. */
   urlTemplate: string;
@@ -36,6 +49,9 @@ export type SocialProfiles = {
   handle: string;
   platforms: SocialPlatform[];
 };
+
+/** A social platform with its resolved profile URL. */
+export type SocialLink = LinkItem & { id: SocialPlatformId };
 
 /** Sitewide facts shared by the header, footer, metadata and contact page. */
 export type SiteConfig = {
@@ -50,4 +66,6 @@ export type SiteConfig = {
   /** The main call to action shown in the header. */
   cta: LinkItem;
   social: SocialProfiles;
+  /** Credit shown in the footer ("Powered By ..."). */
+  developer: LinkItem;
 };

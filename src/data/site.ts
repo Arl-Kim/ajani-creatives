@@ -21,15 +21,33 @@ export const siteConfig: SiteConfig = {
   social: {
     handle: "ajanicreatives",
     platforms: [
-      { label: "Instagram", urlTemplate: "https://www.instagram.com/{handle}" },
-      { label: "Facebook", urlTemplate: "https://www.facebook.com/{handle}" },
       {
+        id: "instagram",
+        label: "Instagram",
+        urlTemplate: "https://www.instagram.com/{handle}",
+      },
+      {
+        id: "facebook",
+        label: "Facebook",
+        urlTemplate: "https://www.facebook.com/{handle}",
+      },
+      {
+        id: "linkedin",
         label: "LinkedIn",
         urlTemplate: "https://www.linkedin.com/company/{handle}",
       },
-      { label: "TikTok", urlTemplate: "https://www.tiktok.com/@{handle}" },
-      { label: "YouTube", urlTemplate: "https://www.youtube.com/@{handle}" },
-      { label: "X", urlTemplate: "https://x.com/{handle}" },
+      {
+        id: "tiktok",
+        label: "TikTok",
+        urlTemplate: "https://www.tiktok.com/@{handle}",
+      },
+      {
+        id: "youtube",
+        label: "YouTube",
+        urlTemplate: "https://www.youtube.com/@{handle}",
+      },
+      { id: "x", label: "X", urlTemplate: "https://x.com/{handle}" },
     ],
   },
+  developer: { label: "Kim.dev", href: "https://allankimutai.dev" },
 };

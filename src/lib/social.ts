@@ -1,4 +1,4 @@
-import type { LinkItem, SocialProfiles } from "@/types/site";
+import type { SocialLink, SocialProfiles } from "@/types/site";
 
 /**
  * Builds each platform's profile link from the shared handle,
@@ -7,8 +7,9 @@ import type { LinkItem, SocialProfiles } from "@/types/site";
 export function resolveSocialLinks({
   handle,
   platforms,
-}: SocialProfiles): LinkItem[] {
+}: SocialProfiles): SocialLink[] {
   return platforms.map((platform) => ({
+    id: platform.id,
     label: platform.label,
     href: platform.urlTemplate.replace(
       "{handle}",
