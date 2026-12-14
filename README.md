@@ -78,6 +78,8 @@ Contact details and social profiles live in `src/data/site.ts`. Social links are
 - **Icons:** hand-written inline SVG components in `src/components/icons/`, all built on `IconBase` (24×24 grid, 2px stroke, inherits text color). No icon library.
 - **Components never rely on inherited text color** from the page behind them; they set `color` explicitly.
 - **Functions:** `function` declarations for components and named utilities; arrow functions for inline callbacks and small handlers.
+- **Motion:** content is visible without JavaScript; animations are progressive enhancements and respect `prefers-reduced-motion`.
+- **Sections:** pages are composed from `Section` + `SectionHeading`; tones (`plain`, `tint`, `dark`) re-map semantic tokens, so components inside never need to know which tone they sit in.
 
 ## Roadmap
 
@@ -85,8 +87,8 @@ Contact details and social profiles live in `src/data/site.ts`. Social links are
 - [x] Step 2: Design tokens, fonts, base styles
 - [x] Step 3: Types, folder structure, site config
 - [x] Step 4: Header, footer, mobile navigation (plus Container, Wordmark and ButtonLink)
-- [ ] Step 5: Remaining UI primitives (section heading, etc.)
-- [ ] Step 6: Home page sections
+- [x] Step 5: Layout primitives (Section, SectionHeading, Reveal)
+- [ ] Step 6: Home page sections (Card is extracted once two sections share it)
 - [ ] Step 7: About, Founder, Services and Work pages
 - [ ] Step 8: Contact form with Resend
 - [ ] Step 9: SEO (metadata, sitemap, robots, structured data)

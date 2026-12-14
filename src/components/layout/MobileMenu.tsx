@@ -1,22 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { IconBase } from "@/components/icons/IconBase";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import type { LinkItem } from "@/types/site";
-import styles from "./MobileMenu.module.css";
 import { NavLink } from "./NavLink";
+import type { LinkItem } from "@/types/site";
+import { cssVars } from "@/lib/css";
+import styles from "./MobileMenu.module.css";
 
 type MobileMenuProps = {
   nav: LinkItem[];
   cta: LinkItem;
 };
-
-/** Position in the staggered entrance; the CSS reads it as --i. */
-function staggerStyle(index: number): CSSProperties {
-  return { "--i": index } as CSSProperties;
-}
 
 export function MobileMenu({ nav, cta }: MobileMenuProps) {
   const pathname = usePathname();
@@ -87,7 +83,7 @@ export function MobileMenu({ nav, cta }: MobileMenuProps) {
               <li
                 key={item.href}
                 className={styles.item}
-                style={staggerStyle(index)}
+                style={cssVars({ "--i": index })}
               >
                 <NavLink
                   href={item.href}
@@ -100,7 +96,7 @@ export function MobileMenu({ nav, cta }: MobileMenuProps) {
             ))}
           </ul>
         </nav>
-        <div className={styles.item} style={staggerStyle(nav.length)}>
+        <div className={styles.item} style={cssVars({ "--i": nav.length })}>
           <ButtonLink href={cta.href} onClick={close}>
             {cta.label}
           </ButtonLink>

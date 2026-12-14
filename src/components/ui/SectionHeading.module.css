@@ -1,0 +1,40 @@
+.heading {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 46rem;
+}
+
+.center {
+  margin-inline: auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Teal on light surfaces; Section re-maps it to orange on dark ones */
+  color: var(--eyebrow-color, var(--color-primary));
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.description {
+  max-width: 58ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}

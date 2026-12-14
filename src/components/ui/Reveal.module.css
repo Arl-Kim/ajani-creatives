@@ -1,0 +1,15 @@
+/* No data-reveal attribute is set without JS (or with reduced motion),
+   so content is simply visible. */
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+.reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms ease,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
