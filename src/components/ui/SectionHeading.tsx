@@ -1,3 +1,4 @@
+import { Eyebrow } from "./Eyebrow";
 import styles from "./SectionHeading.module.css";
 
 type SectionHeadingProps = {
@@ -24,7 +25,7 @@ export function SectionHeading({
 
   return (
     <div className={`${styles.heading} ${styles[align]}`}>
-      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Heading id={id} className={styles.title}>
         {title}
       </Heading>

@@ -42,7 +42,7 @@ Open http://localhost:3000.
 ```
 src/
   app/          routes, layouts, global styles (design tokens in globals.css)
-  components/   layout/ and ui/ (sections/ is added in Step 6)
+  components/   layout/, ui/, icons/ and sections/ (page-level sections)
   data/         typed static content (site config now; services, work, founder later)
   lib/          small pure helpers (cx, contact links, social links)
   types/        shared TypeScript types; imports nothing, so it is the base layer
@@ -88,7 +88,8 @@ Contact details and social profiles live in `src/data/site.ts`. Social links are
 - [x] Step 3: Types, folder structure, site config
 - [x] Step 4: Header, footer, mobile navigation (plus Container, Wordmark and ButtonLink)
 - [x] Step 5: Layout primitives (Section, SectionHeading, Reveal)
-- [ ] Step 6: Home page sections (Card is extracted once two sections share it)
+- [x] Step 6a: Home hero, marquee and services (flip cards)
+- [ ] Step 6b: Process (pinned horizontal scroll), founder spotlight, closing call to action
 - [ ] Step 7: About, Founder, Services and Work pages
 - [ ] Step 8: Contact form with Resend
 - [ ] Step 9: SEO (metadata, sitemap, robots, structured data)

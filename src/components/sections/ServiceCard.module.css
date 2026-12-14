@@ -1,0 +1,158 @@
+.card {
+  display: grid;
+}
+
+/* Default (touch, no hover, reduced motion): the two faces are stacked */
+.inner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.front {
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-canvas);
+}
+
+.back {
+  /* The focus ring must contrast with the teal face */
+  --color-focus: var(--white);
+
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  background: var(--tint-primary);
+  color: var(--color-primary);
+}
+
+.number {
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.teaser {
+  color: var(--color-text-muted);
+}
+
+.hint {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.highlights li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.highlights li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  margin-top: auto;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--color-accent);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.arrow {
+  transition: transform var(--transition-fast);
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Flip only where hover is real and motion is welcome */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card {
+    perspective: 1400px;
+  }
+
+  .inner {
+    grid-template-rows: none;
+    transform-style: preserve-3d;
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Both faces share one grid cell, so the card is as tall as the taller face */
+  .face {
+    grid-area: 1 / 1;
+    border-radius: var(--radius-lg);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .front {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .back {
+    transform: rotateY(180deg);
+  }
+
+  /* Hover is on the static card, so the turning card cannot flicker */
+  .card:hover .inner,
+  .card:focus-within .inner {
+    transform: rotateY(180deg);
+  }
+
+  .hint {
+    display: flex;
+  }
+}
