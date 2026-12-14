@@ -37,6 +37,12 @@
   --tint-accent: color-mix(in srgb, var(--princeton-orange) 16%, transparent);
   --tint-primary: color-mix(in srgb, var(--stormy-teal) 10%, transparent);
 
+  /* Dark surfaces (footer, dark sections) */
+  --color-surface-dark: var(--graphite);
+  --color-on-dark: var(--white);
+  --color-on-dark-muted: color-mix(in srgb, var(--white) 72%, transparent);
+  --color-border-on-dark: color-mix(in srgb, var(--white) 16%, transparent);
+
   /* Typography: font families (the --font-*-loaded vars come from next/font) */
   --font-heading: var(--font-heading-loaded), system-ui, sans-serif;
   --font-body: var(--font-body-loaded), system-ui, sans-serif;
@@ -123,12 +129,25 @@ button {
    3. BASE TYPOGRAPHY & ELEMENTS
    -------------------------------------------------------------------------- */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Pushes the footer to the bottom on short pages */
+main {
+  flex: 1 0 auto;
+}
+
+/* main receives focus from the skip link; it needs no visible ring */
+main:focus {
+  outline: none;
 }
 
 h1,

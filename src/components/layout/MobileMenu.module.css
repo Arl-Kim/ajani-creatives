@@ -1,0 +1,126 @@
+/* ---------- Toggle button ---------- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+}
+
+/* The three bars morph into an X */
+.line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.toggle[aria-expanded="true"] .lineTop {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] .lineMiddle {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.toggle[aria-expanded="true"] .lineBottom {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* ---------- Panel ---------- */
+.panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--gutter) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  /* Explicit: never rely on color inherited from the page behind us */
+  color: var(--color-text);
+  box-shadow: 0 1.5rem 2rem -1rem
+    color-mix(in srgb, var(--graphite) 25%, transparent);
+
+  /* Closed: the curtain is rolled up. visibility keeps the hidden panel
+     out of the tab order and away from screen readers, and its delay lets
+     the closing animation finish first. */
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 300ms cubic-bezier(0.64, 0, 0.78, 0),
+    visibility 0s linear 300ms;
+}
+
+.panel[data-open="true"] {
+  visibility: visible;
+  /* The negative bottom inset lets the shadow show below the panel */
+  clip-path: inset(0 0 -3rem 0);
+  transition:
+    clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* ---------- Staggered items ---------- */
+.item {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.panel[data-open="true"] .item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 450ms ease,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+
+.list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link[aria-current="page"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open="true"],
+  .item,
+  .panel[data-open="true"] .item {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .toggle,
+  .panel {
+    display: none;
+  }
+}

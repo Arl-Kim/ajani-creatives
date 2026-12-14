@@ -1,6 +1,6 @@
 # Ajani Creatives
 
-Website for **Ajani Creatives**, a creative agency led by founder Fridah Muthoni Kamwara, based in Nairobi, Kenya. The site presents the agency, its services, its work and its founder, and lets prospective clients get in touch.
+Website for **Ajani Creatives**, a creative agency led by founder Fridah Muthoni Kamwara, who is based in Nairobi, Kenya. The agency currently operates remotely. The site presents the agency, its services, its work and its founder, and lets prospective clients get in touch.
 
 ## Tech stack
 
@@ -42,9 +42,9 @@ Open http://localhost:3000.
 ```
 src/
   app/          routes, layouts, global styles (design tokens in globals.css)
-  components/   layout/, ui/ and sections/ (added from Step 4)
+  components/   layout/ and ui/ (sections/ is added in Step 6)
   data/         typed static content (site config now; services, work, founder later)
-  lib/          small helpers (added when first needed)
+  lib/          small pure helpers (cx, contact links, social links)
   types/        shared TypeScript types; imports nothing, so it is the base layer
 ```
 
@@ -64,6 +64,10 @@ Defined once as CSS custom properties in `src/app/globals.css`. Components use t
 
 Shades are made with alpha (`color-mix`), not by introducing new colors.
 
+## Contact and social data
+
+Contact details and social profiles live in `src/data/site.ts`. Social links are built from one shared handle plus a URL template per platform (`src/lib/social.ts`). Change the handle once, or override it for a single platform with `handle`.
+
 ## Engineering conventions
 
 - **Principles:** KISS, DRY, YAGNI, SOLID, separation of concerns, low coupling, high cohesion.
@@ -71,14 +75,17 @@ Shades are made with alpha (`color-mix`), not by introducing new colors.
 - **Content vs. presentation:** copy and structured content live in `src/data`; components only render it.
 - **Server Components by default.** Use `"use client"` only where interactivity requires it.
 - **Responsive design:** mobile-first (`min-width` media queries) inside each CSS Module.
+- **Icons:** hand-written inline SVG components in `src/components/icons/`, all built on `IconBase` (24×24 grid, 2px stroke, inherits text color). No icon library.
+- **Components never rely on inherited text color** from the page behind them; they set `color` explicitly.
+- **Functions:** `function` declarations for components and named utilities; arrow functions for inline callbacks and small handlers.
 
 ## Roadmap
 
 - [x] Step 1: Scaffold project, connect GitHub
 - [x] Step 2: Design tokens, fonts, base styles
-- [ ] Step 3: Types, folder structure, site config
-- [ ] Step 4: Header, footer, mobile navigation
-- [ ] Step 5: UI primitives
+- [x] Step 3: Types, folder structure, site config
+- [x] Step 4: Header, footer, mobile navigation (plus Container, Wordmark and ButtonLink)
+- [ ] Step 5: Remaining UI primitives (section heading, etc.)
 - [ ] Step 6: Home page sections
 - [ ] Step 7: About, Founder, Services and Work pages
 - [ ] Step 8: Contact form with Resend

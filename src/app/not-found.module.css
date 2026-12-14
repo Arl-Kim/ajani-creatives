@@ -1,0 +1,26 @@
+.wrapper {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: var(--space-3);
+  min-height: 60dvh;
+  /* Longhand on purpose: Container owns the inline padding */
+  padding-block: var(--space-7);
+}
+
+.code {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.text {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+}

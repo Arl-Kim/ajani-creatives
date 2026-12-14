@@ -1,0 +1,30 @@
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.primary {
+  font-weight: 800;
+  color: var(--wordmark-primary, var(--color-text));
+}
+
+.secondary {
+  font-weight: 500;
+  color: var(--wordmark-secondary, var(--color-primary));
+}
+
+/* The orange "spark" that echoes the site icon */
+.secondary::after {
+  content: "";
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin-left: 0.1em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
