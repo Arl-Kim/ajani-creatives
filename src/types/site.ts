@@ -1,4 +1,4 @@
-/** A labelled link, used for navigation and social profiles. */
+/** A labelled link, used for navigation and resolved social profiles. */
 export type LinkItem = {
   label: string;
   href: string;
@@ -7,11 +7,34 @@ export type LinkItem = {
 export type Location = {
   city: string;
   country: string;
+  /** True while the agency has no physical office. */
+  remote: boolean;
+};
+
+export type PhoneNumber = {
+  /** How the number is shown to people, e.g. "0746 662 192". */
+  display: string;
+  /** International format, used to build tel: and WhatsApp links. */
+  e164: string;
 };
 
 export type ContactInfo = {
   email: string;
-  phone?: string;
+  phone: PhoneNumber;
+};
+
+export type SocialPlatform = {
+  label: string;
+  /** Profile URL containing a {handle} placeholder. */
+  urlTemplate: string;
+  /** Set only when this platform's username differs from the shared handle. */
+  handle?: string;
+};
+
+export type SocialProfiles = {
+  /** Shared username, without the leading @. */
+  handle: string;
+  platforms: SocialPlatform[];
 };
 
 /** Sitewide facts shared by the header, footer, metadata and contact page. */
@@ -24,7 +47,7 @@ export type SiteConfig = {
   contact: ContactInfo;
   /** Primary navigation, in display order. */
   nav: LinkItem[];
-  /** The main call to action shown in the header and page footers. */
+  /** The main call to action shown in the header. */
   cta: LinkItem;
-  socials: LinkItem[];
+  social: SocialProfiles;
 };
