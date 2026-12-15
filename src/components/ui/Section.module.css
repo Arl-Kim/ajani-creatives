@@ -7,23 +7,6 @@
   padding-top: 0;
 }
 
-.tint {
-  background: var(--tint-primary);
-}
-
-.dark {
-  /* Re-map semantic tokens so everything inside adapts automatically */
-  --color-canvas: var(--color-surface-dark);
-  --color-text: var(--color-on-dark);
-  --color-text-muted: var(--color-on-dark-muted);
-  --color-border: var(--color-border-on-dark);
-  --color-focus: var(--color-accent);
-  --eyebrow-color: var(--color-accent);
-
-  background: var(--color-canvas);
-  color: var(--color-text);
-}
-
 /* Consistent rhythm between a section's heading and its content */
 .content {
   display: grid;

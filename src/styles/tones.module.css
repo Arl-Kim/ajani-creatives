@@ -1,0 +1,30 @@
+/* Surface tones shared by Section and HorizontalScroll. Each one re-maps
+   semantic tokens, so everything inside adapts without knowing the tone. */
+.tint {
+  background: var(--tint-primary);
+}
+
+.dark {
+  --color-canvas: var(--color-surface-dark);
+  --color-text: var(--color-on-dark);
+  --color-text-muted: var(--color-on-dark-muted);
+  --color-border: var(--color-border-on-dark);
+  --color-focus: var(--color-accent);
+  --eyebrow-color: var(--color-accent);
+
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
+
+.primary {
+  --color-canvas: var(--color-primary);
+  --color-text: var(--color-on-primary);
+  --color-text-muted: color-mix(in srgb, var(--white) 82%, transparent);
+  --color-border: color-mix(in srgb, var(--white) 24%, transparent);
+  --color-focus: var(--white);
+  /* Orange text would fail contrast on teal, so the eyebrow turns white */
+  --eyebrow-color: var(--color-on-primary);
+
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
