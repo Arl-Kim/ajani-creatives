@@ -64,6 +64,13 @@ Defined once as CSS custom properties in `src/app/globals.css`. Components use t
 
 Shades are made with alpha (`color-mix`), not by introducing new colors.
 
+## Adding the founder portrait
+
+1. Save the photo in `public/images/` (portrait orientation, at least 1200×1500px).
+2. In `src/data/founder.ts`, uncomment the `portrait` block and set `src` and `alt`.
+
+Until then, a monogram of the founder's initials is shown.
+
 ## Contact and social data
 
 Contact details and social profiles live in `src/data/site.ts`. Social links are built from one shared handle plus a URL template per platform (`src/lib/social.ts`). Change the handle once, or override it for a single platform with `handle`.
@@ -80,6 +87,7 @@ Contact details and social profiles live in `src/data/site.ts`. Social links are
 - **Functions:** `function` declarations for components and named utilities; arrow functions for inline callbacks and small handlers.
 - **Motion:** content is visible without JavaScript; animations are progressive enhancements and respect `prefers-reduced-motion`.
 - **Sections:** pages are composed from `Section` + `SectionHeading`; tones (`plain`, `tint`, `dark`) re-map semantic tokens, so components inside never need to know which tone they sit in.
+- **Pinned sections:** panels inside `HorizontalScroll` must never contain focusable elements. The effect only runs on 768px+ screens without reduced motion; otherwise panels stack.
 
 ## Roadmap
 
@@ -89,8 +97,8 @@ Contact details and social profiles live in `src/data/site.ts`. Social links are
 - [x] Step 4: Header, footer, mobile navigation (plus Container, Wordmark and ButtonLink)
 - [x] Step 5: Layout primitives (Section, SectionHeading, Reveal)
 - [x] Step 6a: Home hero, marquee and services (flip cards)
-- [ ] Step 6b: Process (pinned horizontal scroll), founder spotlight, closing call to action
-- [ ] Step 7: About, Founder, Services and Work pages
+- [x] Step 6b: Process (pinned horizontal scroll), founder spotlight, closing call to action
+- [ ] Step 7: About, Founder, Services and Work pages (and the Home work teaser)
 - [ ] Step 8: Contact form with Resend
 - [ ] Step 9: SEO (metadata, sitemap, robots, structured data)
 - [ ] Step 10: Accessibility and performance pass

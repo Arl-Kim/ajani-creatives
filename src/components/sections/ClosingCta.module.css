@@ -1,0 +1,48 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+/* Two concentric rings behind the text */
+.cta::before,
+.cta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.cta::before {
+  width: min(90vw, 44rem);
+  border: 2px solid color-mix(in srgb, var(--white) 14%, transparent);
+}
+
+.cta::after {
+  width: min(64vw, 28rem);
+  border: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.email {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.email a {
+  color: var(--color-text);
+  text-underline-offset: 0.25em;
+}
