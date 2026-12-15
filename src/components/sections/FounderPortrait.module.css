@@ -1,0 +1,41 @@
+.portrait {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.monogram {
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 18vw, 10rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* An orange disc peeking out from behind the corner of the frame */
+.accent {
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  z-index: -1;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
