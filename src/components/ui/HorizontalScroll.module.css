@@ -1,0 +1,120 @@
+/* ---------- Default layout: panels flow normally ---------- */
+.root {
+  position: relative;
+}
+
+.track {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--section-gap) var(--gutter);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+}
+
+.cue,
+.progress {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Enhanced layout (set by JavaScript on wide screens) ----------
+   The root is as tall as the viewport plus the distance to travel, so the
+   scroll distance equals the sideways distance. */
+.root[data-enhanced="true"] {
+  height: calc(100dvh - var(--header-height) + var(--travel, 0px));
+}
+
+.root[data-enhanced="true"] .stage {
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  align-items: center;
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+}
+
+.root[data-enhanced="true"] .track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-7);
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--gutter);
+  transform: translate3d(
+    calc(var(--progress, 0) * var(--travel, 0px) * -1),
+    0,
+    0
+  );
+  will-change: transform;
+}
+
+.root[data-enhanced="true"] .intro {
+  flex: none;
+  width: min(36rem, 80vw);
+}
+
+.root[data-enhanced="true"] .items {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-5);
+}
+
+.root[data-enhanced="true"] .item {
+  flex: none;
+  width: min(30rem, 78vw);
+}
+
+.root[data-enhanced="true"] .cue {
+  position: absolute;
+  bottom: var(--space-6);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Fades out within the first few percent of scrolling */
+  opacity: max(0, calc(1 - var(--progress, 0) * 12));
+}
+
+.root[data-enhanced="true"] .progress {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  left: var(--gutter);
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
